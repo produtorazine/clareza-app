@@ -29,7 +29,7 @@ let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDe
 fetch('./reflexoes.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{reflections=d;render()}).catch(()=>{$('#dailyTitle').textContent='Não foi possível carregar as reflexões.';$('#dailyDescription').textContent='Verifique sua conexão e atualize a página.'});if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 // Notificações CLAREZA. Preencher SOMENTE depois de implantar o servidor Cloudflare Worker.
-const CLAREZA_PUSH_API = ''https://clareza-push.produtorazine.workers.dev''; // exemplo: 'https://clareza-push.SEU-SUBDOMINIO.workers.dev'
+const CLAREZA_PUSH_API = 'https://clareza-push.produtorazine.workers.dev'; // exemplo: 'https://clareza-push.SEU-SUBDOMINIO.workers.dev'
 const pushStatus = message => { const el = document.querySelector('#pushStatus'); if(el)el.textContent=message; };
 const $pushEnable = document.querySelector('#pushEnable');
 const $pushDisable = document.querySelector('#pushDisable');
